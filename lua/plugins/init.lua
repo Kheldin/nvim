@@ -6,6 +6,7 @@ return {
   },
   {
     "neovim/nvim-lspconfig",
+    dependencies = { "b0o/schemastore.nvim" },
     config = function()
       require "configs.lspconfig"
     end,
@@ -16,9 +17,41 @@ return {
       ensure_installed = {
         "vim", "lua", "vimdoc",
         "html", "css",
+        "javascript", "typescript", "tsx",
+        "json", "yaml", "toml",
+        "dockerfile", "bash", "sql", "prisma", "nginx",
+        "markdown", "markdown_inline",
         "cpp", "c",
       },
     },
+  },
+
+  -- Auto-close and auto-rename JSX/TSX/HTML tags
+  {
+    "windwp/nvim-ts-autotag",
+    event = { "BufReadPre", "BufNewFile" },
+    opts = {},
+  },
+
+  -- Context-aware JSX/TSX comments ({/* */} vs //)
+  {
+    "folke/ts-comments.nvim",
+    event = "VeryLazy",
+    opts = {},
+  },
+
+  -- Ignore heavy build/dependency folders in Telescope
+  {
+    "nvim-telescope/telescope.nvim",
+    opts = function(_, opts)
+      opts.defaults = opts.defaults or {}
+      opts.defaults.file_ignore_patterns = {
+        "node_modules/",
+        "dist/",
+        "%.git/",
+      }
+      return opts
+    end,
   },
 
   -- Debugger
@@ -36,6 +69,7 @@ return {
   -- CMake
   {
     "Civitasv/cmake-tools.nvim",
+    ft = { "c", "cpp", "objc", "objcpp", "cmake" },
     config = function()
       require("cmake-tools").setup({ cmake_build_directory = "build" })
     end,
@@ -53,6 +87,7 @@ return {
   -- clangd extras
   {
     "p00f/clangd_extensions.nvim",
+    ft = { "c", "cpp", "objc", "objcpp" },
     config = function()
       require("clangd_extensions").setup()
     end,

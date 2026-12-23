@@ -14,6 +14,22 @@ M.base46 = {
 	-- },
 }
 
+M.mason = {
+	pkgs = {
+		"html-lsp",
+		"css-lsp",
+		"tailwindcss-language-server",
+		"json-lsp",
+		"yaml-language-server",
+		"dockerfile-language-server",
+		"docker-compose-language-service",
+		"prisma-language-server",
+		"prettierd",
+		"stylua",
+		"tree-sitter-cli",
+	},
+}
+
 -- M.nvdash = { load_on_startup = true }
 -- M.ui = {
 --       tabufline = {
