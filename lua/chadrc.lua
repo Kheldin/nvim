@@ -16,6 +16,7 @@ M.base46 = {
 
 M.mason = {
 	pkgs = {
+		"vtsls",
 		"html-lsp",
 		"css-lsp",
 		"tailwindcss-language-server",
